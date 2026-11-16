@@ -1,5 +1,5 @@
-const SHELL = 'shell-v3';
-const IMG = 'img-v1';
+const SHELL = 'shoeapp-shell-v4';
+const IMG = 'shoeapp-img-v1';
 const SHELL_FILES = ['./', 'index.html', 'style.css', 'app.js', 'xlsx-import.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
@@ -9,6 +9,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     await self.clients.claim();
+    for (const k of await caches.keys()) if (k.startsWith('shoeapp-') && k !== SHELL && k !== IMG) await caches.delete(k);
     const res = await fetch('data.json', { cache: 'no-cache' }).catch(() => null);
     if (!res || !res.ok) return;
     const data = await res.json();

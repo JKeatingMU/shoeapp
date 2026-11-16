@@ -4,8 +4,8 @@ const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'bas
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 const store = {
-  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  get(k, d) { try { return JSON.parse(localStorage.getItem('shoeapp:' + k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('shoeapp:' + k, JSON.stringify(v)); } catch {} },
 };
 
 const db = {
