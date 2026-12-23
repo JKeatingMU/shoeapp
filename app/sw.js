@@ -1,4 +1,4 @@
-const SHELL = 'shoeapp-shell-v4';
+const SHELL = 'shoeapp-shell-v5';
 const IMG = 'shoeapp-img-v1';
 const SHELL_FILES = ['./', 'index.html', 'style.css', 'app.js', 'xlsx-import.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png'];
 
